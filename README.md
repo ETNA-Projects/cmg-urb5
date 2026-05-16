@@ -1,93 +1,68 @@
-# Groupe de doudea_l 1076311
+# CMG-URB5 — Urbanisation d'une supply chain
 
+> Dossier d'urbanisation du SI d'expédition pour l'entreprise fictive **Généric**, dans le cadre du module CMG-URB5.
 
+## Contexte
 
-## Getting started
+Généric est une entreprise française qui conçoit, fabrique et commercialise des produits physiques. Depuis trois ans, sa vente directe e-commerce et son activité internationale progressent fortement, mais son SI supply chain — construit par ajouts successifs — ne tient plus la promesse client en régime perturbé : flux ERP↔WMS en batch, statuts transporteurs non normalisés, Gateway OT opaque, contournements manuels en pic.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Ce dossier propose une **trajectoire d'urbanisation** sur le périmètre **expédition**, couvrant le métier, le fonctionnel, l'applicatif, le technique, un zoom système et un schéma directeur.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Mode de lecture
 
-## Add your files
+Le dossier se lit dans l'ordre des sections de `dossier-urbanisation.md`, qui suit la logique d'une démarche d'urbanisation : du cadrage vers la cible, puis vers la trajectoire. Chaque section répond à une question précise et alimente la suivante.
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+Selon le profil du lecteur, plusieurs chemins de lecture sont possibles. Un membre du **comité métier/IT** peut se concentrer sur les sections 0 (cadrage), 1 (besoin), 3 (cible applicative) et 6 (roadmap). Un lecteur **IT/architecture** trouvera l'essentiel dans les sections 2 à 5. Un lecteur **sécurité/exploitation** trouvera ses sujets en section 4 et dans le zoom de la section 5. Les `registre-applications.csv` et `matrice-flux.csv` sont des annexes opérationnelles destinées aux équipes intégration et run.
+
+Toutes les hypothèses sont explicites dans la section 0.5, et tous les arbitrages applicatifs sont justifiés en section 3.
+
+## Livrables
+
+| Fichier | Contenu | Statut |
+| :--- | :--- | :--- |
+| [`dossier-urbanisation.md`](./dossier-urbanisation.md) | Dossier principal (sections 0 à 6) | Sections 0 et 1 livrées |
+| [`registre-applications.csv`](./registre-applications.csv) | Inventaire applicatif cible | À produire (étape 3) |
+| [`matrice-flux.csv`](./matrice-flux.csv) | Flux et interconnexions cibles | À produire (étape 3) |
+| [`roadmap.md`](./roadmap.md) | Trajectoire de transformation par lots et paliers | À produire (étape 6) |
+| [`diagrams/`](./diagrams/) | Vues exportées (PNG, SVG, PDF) | À produire au fil des étapes |
+
+## Arborescence
 
 ```
-cd existing_repo
-git remote add origin https://rendu-git.etna-alternance.net/module-10332/activity-55429/group-1076311.git
-git branch -M main
-git push -uf origin main
+cmg-urb5/
+├── README.md                    ← ce fichier
+├── dossier-urbanisation.md      ← dossier principal
+├── registre-applications.csv    ← inventaire applicatif
+├── matrice-flux.csv             ← matrice des flux
+├── roadmap.md                   ← trajectoire de transformation
+└── diagrams/                    ← vues exportées
 ```
 
-## Integrate with your tools
+## État d'avancement
 
-* [Set up project integrations](https://rendu-git.etna-alternance.net/module-10332/activity-55429/group-1076311/-/settings/integrations)
+| Étape | Livrable correspondant | Statut |
+| :--- | :--- | :--- |
+| 0 — Cadrage | `dossier-urbanisation.md` §0 | ✅ Livré (v0.2) |
+| 1 — Besoin et architecture métier | `dossier-urbanisation.md` §1 | ✅ Livré (v0.2) |
+| 2 — Urbanisme fonctionnel | `dossier-urbanisation.md` §2 | 🔜 Prochaine étape |
+| 3 — Urbanisme applicatif et flux | `dossier-urbanisation.md` §3 + CSV | À venir |
+| 4 — Urbanisme technique | `dossier-urbanisation.md` §4 | À venir |
+| 5 — Zoom architecture système | `dossier-urbanisation.md` §5 | À venir |
+| 6 — Schéma directeur | `dossier-urbanisation.md` §6 + `roadmap.md` | À venir |
 
-## Collaborate with your team
+## Conventions
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+Les identifiants utilisés dans le dossier suivent une nomenclature stable : `Hn` pour les hypothèses, `En` pour les enjeux, `On` pour les objectifs, `Rn` pour les risques, `FM-nn` pour les flux métier, `EX-nn` et `EXNF-nn` pour les exigences fonctionnelles et non fonctionnelles, `APP-nnn` pour les applications et `FLUX-nnn` pour les flux applicatifs (issus des artefacts fournis). Ces identifiants sont croisés entre sections pour assurer la traçabilité de bout en bout.
 
-## Test and Deploy
+---
 
-Use the built-in continuous integration in GitLab.
+**Version** : 0.2 — sections 0 et 1
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+**Équipe** :
 
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+| Login | Nom complet |
+| :--- | :--- |
+| doudea_l | Luis DOUDEAU |
+| fauche_t | Thomas FAUCHER |
+| charpe_m | Maxym CHARPENTIER |
+| jory_j | Jonathan JORY |
