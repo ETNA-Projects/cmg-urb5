@@ -1,0 +1,16 @@
+id,source,cible,type_flux,sens,frequence,donnees_echangees,protocole_ou_support,criticite,owner,authentification,chiffrement,monitoring,commentaires
+FLUX-001,APP-003,APP-004,API,synchrone,temps réel,commande web client panier adresse,HTTPS,critique,Équipe digitale,OAuth2,TLS,partiel,Flux sensible pour la promesse client
+FLUX-002,APP-004,APP-001,API,synchrone,temps réel,commande validée montant client,HTTPS,critique,DSI intégration,TBD,TLS,partiel,Échec parfois retraité manuellement
+FLUX-003,APP-001,APP-005,batch,asynchrone,toutes les 30 minutes,ordres préparation lignes stock,ETL / fichier,critique,DSI intégration,compte technique,TBD,faible,Latence problématique en pic
+FLUX-004,APP-005,APP-001,batch,asynchrone,horaire,stock terrain sorties expédition,fichier,critique,DSI intégration,compte technique,TBD,faible,Décalages stock fréquents
+FLUX-005,APP-005,APP-011,message,asynchrone,temps réel,tâches préparation scans poids,protocole local,TBD,DSI infrastructure,TBD,TBD,faible,Documentation OT insuffisante
+FLUX-006,APP-011,APP-005,message,asynchrone,temps réel,confirmation scan poids anomalie,protocole local,critique,DSI infrastructure,TBD,TBD,faible,Incident matériel parfois non visible côté IT
+FLUX-007,APP-005,APP-006,événement,asynchrone,à chaque colis prêt,colis poids adresse service transport,API,forte,DSI logistique,TBD,TLS,partiel,Flux structurant pour expédition
+FLUX-008,APP-006,APP-007,API,asynchrone,à chaque expédition,demande prise en charge étiquette,HTTPS,forte,DSI logistique / partenaire,TBD,TLS,partiel,Transporteur national
+FLUX-009,APP-006,APP-008,fichier,asynchrone,quotidien,expéditions internationales statuts,SFTP,forte,DSI logistique / partenaire,clé SSH,chiffrement transport,faible,Statuts moins riches
+FLUX-010,APP-007,APP-006,API,asynchrone,toutes les 15 minutes,statut colis preuve livraison,HTTPS,forte,Partenaire,TBD,TLS,partiel,Statuts normalisables
+FLUX-011,APP-008,APP-006,fichier,asynchrone,quotidien,statut colis douane retard,SFTP,moyenne,Partenaire,clé SSH,chiffrement transport,faible,Retards détectés tardivement
+FLUX-012,APP-006,APP-002,API,asynchrone,toutes les 15 minutes,statut livraison motif retard,HTTPS,forte,DSI intégration,TBD,TLS,absent,Support client dépendant de ce flux
+FLUX-013,APP-006,APP-010,batch,asynchrone,quotidien,volumes retards transporteurs,ETL,moyenne,DSI data,TBD,TBD,absent,BI surtout J+1
+FLUX-014,APP-005,APP-009,logs,asynchrone,temps réel partiel,erreurs techniques WMS,agent supervision,moyenne,Exploitation,TBD,TBD,partiel,Pas de supervision métier
+FLUX-015,APP-012,APP-001,manuel,manuel,selon incident,corrections stock commandes,export/import CSV,forte,Supply chain,utilisateur,non,absent,Contournement risqué mais utilisé en pic
